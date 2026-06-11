@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frutas da Estação - Boa Ventura, São Roque PR</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            background:#f5f8f2;
+            color:#333;
+        }
+
+        header{
+            background:linear-gradient(135deg,#4CAF50,#2E7D32);
+            color:white;
+            text-align:center;
+            padding:30px;
+        }
+
+        header h1{
+            font-size:2.5rem;
+        }
+
+        header p{
+            margin-top:10px;
+            font-size:1.1rem;
+        }
+
+        .container{
+            width:90%;
+            max-width:1200px;
+            margin:30px auto;
+        }
+
+        .frutas{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+            gap:20px;
+            margin-bottom:40px;
+        }
+
+        .card{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            transition:.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-5px);
+        }
+
+        .card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+        }
+
+        .card-content{
+            padding:15px;
+        }
+
+        .card h3{
+            color:#2E7D32;
+            margin-bottom:10px;
+        }
+
+        .secao-titulo{
+            text-align:center;
+            margin-bottom:25px;
+            color:#2E7D32;
+        }
+
+        #map{
+            height:500px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,.15);
+        }
+
+        footer{
+            text-align:center;
+            background:#2E7D32;
+            color:white;
+            padding:20px;
+            margin-top:40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🍎 Frutas da Estação</h1>
+    <p>Produção local e alimentos frescos em Boa Ventura - São Roque PR</p>
+</header>
+
+<div class="container">
+
+    <h2 class="secao-titulo">Frutas em Destaque</h2>
+
+    <div class="frutas" id="lista-frutas"></div>
+
+    <h2 class="secao-titulo">Localização - Boa Ventura, São Roque PR</h2>
+
+    <div id="map"></div>
+
+</div>
+
+<footer>
+    © 2026 - Feira de Frutas da Estação | Boa Ventura - São Roque PR
+</footer>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+
+const frutas = [
+    {
+        nome: "Laranja",
+        descricao: "Rica em vitamina C e excelente para sucos naturais.",
+        imagem: "https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=600"
+    },
+    {
+        nome: "Banana",
+        descricao: "Fonte de energia e potássio para o dia a dia.",
+        imagem: "https://images.unsplash.com/photo-1574226516831-e1dff420e37f?w=600"
+    },
+    {
+        nome: "Mamão",
+        descricao: "Auxilia na digestão e possui muitas vitaminas.",
+        imagem: "https://images.unsplash.com/photo-1517282009859-f000ec3b26fe?w=600"
+    },
+    {
+        nome: "Abacaxi",
+        descricao: "Refrescante, saboroso e rico em bromelina.",
+        imagem: "https://images.unsplash.com/photo-1550258987-190a2d41a8ba?w=600"
+    }
+];
+
+const lista = document.getElementById("lista-frutas");
+
+frutas.forEach(fruta => {
+    lista.innerHTML += `
+        <div class="card">
+            <img src="${fruta.imagem}" alt="${fruta.nome}">
+            <div class="card-content">
+                <h3>${fruta.nome}</h3>
+                <p>${fruta.descricao}</p>
+            </div>
+        </div>
+    `;
+});
+
+// Coordenadas aproximadas (ajuste se necessário)
+const latitude = -24.625;
+const longitude = -53.010;
+
+const map = L.map('map').setView([latitude, longitude], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap'
+}).addTo(map);
+
+L.marker([latitude, longitude])
+.addTo(map)
+.bindPopup(`
+    <b>Boa Ventura</b><br>
+    São Roque - Paraná
+`)
+.openPopup();
+
+</script>
+
+</body>
+</html>
